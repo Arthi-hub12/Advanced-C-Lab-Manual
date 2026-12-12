@@ -12,14 +12,48 @@ Algorithm:
 7.	Use the display function to visualize the stack's contents
  
 Program:
-
-//type your code here
-
+~~~
+float stack[100];
+int size=3,top=-1,i;
+void push (float data)
+{
+    if(top==size-1){
+        printf("stack is full\n");
+    }
+    else{
+        top+=1;
+        stack[top]=data;
+    }
+}
+void display()
+{
+     for(i=top;i>=0;i--)
+    {
+        printf("%.2f ",stack[i]);
+    }
+    if(top==-1)
+    {
+        printf("stack is empty\n");
+    }
+}
+void pop ()
+{
+    if(top==-1)
+    {
+        printf("stack is empty");
+    }
+    else
+    {
+        top=top-1;
+    }
+}
+void peek()
+{
+       printf("%.2f ",stack[top]);
+}
+~~~
 Output:
-
-//paste your output here
-
-
+<img width="812" height="640" alt="image" src="https://github.com/user-attachments/assets/fdba68ee-4b9e-45be-84ed-1a83aebc51ae" />
 
 Result:
 Thus, the program to display stack elements using an array is verified successfully.
@@ -35,15 +69,24 @@ Algorithm:
 4.	Call the push function as needed.
  
 Program:
-
-//type your code here
-
+~~~
+int size=3,top=-1;
+float stack[100];
+void push (float data)
+{
+    if(top==size-1)
+    {
+        printf("stack is full\n");
+    }
+    else
+    {
+        top=top+1;
+        stack[top]=data;
+    }
+}
+~~~
 Output:
-
-//paste your output here
-
-
-
+<img width="518" height="681" alt="image" src="https://github.com/user-attachments/assets/fa9bbe0b-522f-44d0-940e-5dc103b1cbd3" />
 
 Result:
 Thus, the program to push the given element in to a stack using array is verified successfully
@@ -61,17 +104,27 @@ Algorithm:
 4.	Call the display function and perform other queue operations as needed.
  
 Program:
-
-//type your code here
+~~~
+int front,rear;
+char queue[100];
+void display(){
+    if(front==-1||front>rear){
+        printf("No elements to display");
+    }
+    else{
+        for(int i=front;i<=rear;i++){
+            printf("%c\n",queue[i]);
+        }
+    }
+}
+~~~
 
 Output:
-
-//paste your output here
+<img width="802" height="606" alt="image" src="https://github.com/user-attachments/assets/64ba077f-d7ae-40c4-ab34-a4cc711db775" />
 
 
 Result:
 Thus, the program to display queue elements using array is verified successfully.
-
 
  
 EXP NO:14 C PROGRAM TO INSERT ELEMENTS IN QUEUE USING ARRAY.
@@ -85,12 +138,25 @@ Algorithm:
 4.	Call the enqueue function as needed.
 
 Program:
-
-//type your code here
-
+~~~
+int rear,front,size=3;
+int queue[50];
+void enqueue(int data) 
+{
+    if (rear<size)
+    {
+        if(front==-1)
+        front++;
+        rear++;
+        queue[rear]=data;
+    }
+ 
+}
+~~~
 Output:
 
-//paste your output here
+<img width="817" height="511" alt="image" src="https://github.com/user-attachments/assets/a40733b1-4be2-4e74-8f7c-ff6072eda0b3" />
+
 
 Result:
 Thus, the program to insert elements in queue using array is verified successfully.
@@ -120,13 +186,21 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 
 Program:
-
-//type your code here
+~~~
+int front, rear;
+void dequeue()
+{
+    if(front==-1||front>rear){
+        printf("No elements to display");
+    }
+    else{
+        front++;
+    }
+}
+~~~
 
 Output:
-
-//paste your output here
-
+<img width="812" height="668" alt="Screenshot 2026-12-12 105913" src="https://github.com/user-attachments/assets/6d18e367-e30b-4f2b-b1b2-2962f025ee7c" />
 
 Result:
 Thus, the function that deletes an element from a queue implemented using an array is verified successfully.
