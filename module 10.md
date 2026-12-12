@@ -9,14 +9,43 @@ Algorithm:
 4.	Call the search function and perform other linked list operations as needed.
  
 Program:
+~~~
+struct Node{
+    int data; 
+    struct Node *next;
+}*head;
 
-//type your code here
+void search(int data)
+{
+ 
+ struct Node*temp=head;
+ int flag=0;
+ int i=0;
+ while(temp->data!=data)
+ {
+     i++;
+     if(temp->next!=NULL)
+     temp=temp->next;
+     else break;
+     
+ }
+ if(temp->data==data)
+ {
+     printf("item %d found at location %d",data,i+1);
+     flag=1;
+ }
+ if(flag==0)
+ {
+     printf("Item not found");
+ }
+ 
+    
+}
 
+~~~
 Output:
 
-//paste your output here
-
-
+<img width="788" height="545" alt="image" src="https://github.com/user-attachments/assets/1ea9a7c4-7da7-4a48-be0e-8eadf40124c4" />
 
 Result:
 Thus, the program to search a given element in the given linked list is verified successfully.
@@ -33,14 +62,36 @@ Algorithm:
 4.	Call the insert function and perform other linked list operations as needed.
  
 Program:
+~~~
+struct Node{
+    int data; 
+    struct Node *next;
+}*head;
 
-//type your code here
 
+void insert(int data)
+{
+    struct Node* n=(struct Node*)malloc(sizeof(struct Node));
+    struct Node* temp=head;
+    n->data=data;
+    n->next=NULL;
+    if(head==NULL){
+        
+        head=n;
+    }else{
+        while(temp->next!=NULL){
+            temp=temp->next;
+        }
+        temp->next=n;
+        
+    }
+}
+
+~~~
 Output:
 
-//paste your output here
+<img width="455" height="635" alt="image" src="https://github.com/user-attachments/assets/e2f3538c-e374-4dff-a37f-3e626870a4ab" />
 
- 
 Result:
 Thus, the program to insert a node in a linked list is verified successfully.
 
@@ -57,12 +108,29 @@ Algorithm:
 4.	Move to the next node by updating the temp pointer to point to the next node (temp = temp->next).
  
 Program:
+~~~
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    int data;
+}*head;
 
-//type your code here
+void display()
+{
+    struct Node* temp=head;
+    while(temp!=NULL)
+    {
+        printf("%d\n",temp->data);
+        temp=temp->next;
+    }
+    
+}
 
+~~~
 Output:
 
-//paste your output here
+<img width="707" height="896" alt="image" src="https://github.com/user-attachments/assets/70580d5a-d59d-4a5d-8c7a-f0b4caf593c9" />
 
 
 Result:
@@ -82,13 +150,38 @@ Algorithm:
 5.	Set the new node's prev pointer to the last node and update the last node's next pointer to the new node.
  
 Program:
+~~~
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    float data;
+}*head;
 
-//type your code here
+void insert(float data)
+{
+    struct Node* n=(struct Node*)malloc(sizeof(struct Node));
+    struct Node* temp=head;
+    n->data=data;
+    n->next=NULL;
+    if(head==NULL){
+        head=n;
+        return;
+    }
+    while(temp->next!=NULL){
+        temp=temp->next;
+    }
+    temp->next=n;
+    
+    
+}
 
+
+~~~
 Output:
 
-//paste your output here
 
+<img width="526" height="577" alt="image" src="https://github.com/user-attachments/assets/d24877b1-4d98-402b-b748-4974470b8d59" />
 
 Result:
 Thus, the program to insert an element in doubly linked list is verified successfully.
@@ -124,15 +217,82 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 
 Program:
+~~~
 
-//type your code here
+struct Node
+{
+    int data; 
+    struct Node *next;
+}*head;
+void display()
+{
+    struct Node* temp=head;
+    while(temp!=NULL)
+    {
+        printf("%d ",temp->data);
+        temp=temp->next;
+    }
+}
+void insert(int data)
+{
+    struct Node* temp=head;
+    struct Node* ptr=(struct Node*)malloc(sizeof(struct Node));
+    ptr->data=data;
+    ptr->next=NULL;
+    if(head==NULL)
+    {
+        head=ptr;
+    }else
+    {
+        while(temp->next!=NULL)        {
+            temp=temp->next;
+        }
+        temp->next=ptr;
+    }
+}
+void search(int data)
+{
+    int i=1;
+    struct Node* temp=head;
+    if(head==NULL)
+    {
+        printf("Elements not found");
+    }else
+    {
+        while(temp!=NULL)
+        {
+            
+            if(temp->data==data)
+            {
+                printf("item %d found at location %d\n",data,i);
+                return;
+            }
+            i++;
+            temp=temp->next;
+        }
+        printf("Item not found\n");
+    }
+}
+void delete()
+{
+    struct Node* temp=head;
+    if(head==NULL)
+    {
+        printf("UNDERFLOW");
+    }else
+    {
+        head=head->next;
+        free(temp);
+        printf("Node deleted\n");
+    }
+    
+}
 
+
+~~~
 Output:
 
-//paste your output here
-
-
-
+<img width="805" height="617" alt="image" src="https://github.com/user-attachments/assets/a50d4b5d-d43f-4259-b997-765af4ff54ef" />
 
 
 Result:
